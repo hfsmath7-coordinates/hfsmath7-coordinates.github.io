@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c6459">
+<title>מערכת הצירים | תרגול לכיתה ז׳</title>
+<style>
+:root { color-scheme:light; --ink:#183e3a; --muted:#526d66; --teal:#09665d; --green:#238473; --mint:#e5f3ed; --line:#cbded5; --paper:#fff; --amber:#965519; }
+* { box-sizing:border-box }
+body { margin:0; background:#f2f6f4; color:var(--ink); font:1.0625rem/1.55 "Arial Hebrew",Arial,sans-serif }
+button,input { font:inherit }
+button,label.option { cursor:pointer }
+button:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible,a:focus-visible { outline:3px solid #28799a;outline-offset:3px }
+[hidden] { display:none!important }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap }
+h1,h2,h3,p,figure { margin:0 }
+bdi,.math { direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap }
+.wrap { width:min(1072px,calc(100% - 44px));margin-inline:auto }
+main { padding:clamp(24px,5vw,66px) 0 }
+.mast,.identity,.progress-line,.actions,.progress-text,.caption { display:flex;align-items:center }
+.mast { justify-content:space-between;gap:14px;margin-bottom:26px }
+.identity { gap:13px }
+.mark { display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:var(--teal);color:white }
+.mark svg { width:36px;height:36px }
+.subject,.overline,.progress-text,.caption { color:var(--muted);font-size:.93rem }
+h1 { font-size:clamp(1.65rem,3vw,2.22rem);line-height:1.12;letter-spacing:-.035em }
+.link { background:none;border:none;color:var(--teal);text-decoration:underline;text-underline-offset:4px;font-weight:600;padding:5px }
+.sheet { background:var(--paper);border:1px solid #c8d8d1;border-radius:19px;box-shadow:0 6px 24px #18443608;overflow:hidden }
+.progress-line { padding:15px clamp(16px,3vw,34px);gap:22px;border-bottom:1px solid #dfebe5 }
+.progress-text { white-space:nowrap;gap:6px }
+.progress-track { display:flex;gap:4px;flex:1 }
+.progress-track i { flex:1;height:5px;background:#e5eee9;border-radius:5px }
+.progress-track .done { background:#7ab4a0 }.progress-track .active { background:var(--teal) }
+.exercise { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:18px clamp(22px,4vw,46px);align-items:start;padding:clamp(19px,3.2vw,38px) }
+.prompt { grid-column:1;grid-row:1;min-width:0 }
+.overline { color:var(--teal);font-weight:700;margin-bottom:6px }
+#section:empty { display:none }
+h2 { font-size:clamp(1.5rem,2.75vw,2.06rem);line-height:1.23;letter-spacing:-.035em }
+.given { margin-top:14px;color:var(--muted) }.given:empty { display:none }
+.question { margin-top:10px;line-height:1.55 }
+.controls { grid-column:1;grid-row:2;min-width:0 }
+.board { grid-column:2;grid-row:1 / 3;border:1px solid #c4dacf;background:#f6faf7;border-radius:13px;overflow:hidden;min-width:0 }
+.plot { display:grid;place-items:center;min-height:240px;padding:8px }
+.options { padding:0;border:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px }
+.option { display:flex;align-items:center;gap:10px;border:1px solid #b8cec3;padding:10px 12px;min-height:46px;border-radius:8px }
+.option:hover { background:#f5faf7 }.option:has(:checked) { border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);background:var(--mint) }
+.option input { accent-color:var(--teal);width:17px;height:17px;margin:0;flex:none }
+.actions { gap:10px;flex-wrap:wrap;margin-top:18px }
+.btn { background:var(--teal);color:white;border:1px solid transparent;border-radius:8px;min-height:44px;padding:8px 18px;font-weight:700 }
+.btn:hover { background:#084f48 }.btn.secondary { border-color:#9fb9ad;background:white;color:var(--teal) }.btn:disabled { opacity:.45;cursor:default }
+.validation { margin-top:7px;color:#8a411c }.validation:empty { display:none }
+.feedback { padding:16px 18px;border:1px solid #b9d5c8;border-radius:11px;background:#f0f8f3 }.feedback.help { background:#fffaf0;border-color:#e4d4b7 }
+.feedback h3 { margin-bottom:5px;font-size:1.16rem }.feedback .overline { font-size:.86rem;color:var(--amber) }
+.feedback p+p { margin-top:7px }.feedback .actions { margin-top:13px }
+.feedback.general { margin-top:14px }
+.quadrant-guide { margin:12px 0 0;padding:8px;border:1px solid #d4dfd7;border-radius:8px;background:#fff }
+.quadrant-guide svg { display:block;width:100%;max-width:330px;height:auto;margin:auto;direction:ltr }
+.quadrant-guide figcaption { text-align:center;font-size:.9rem;color:var(--muted) }
+.list-board { width:100%;padding:22px 12px }.list-board h3 { text-align:center;margin-bottom:17px;font-size:1.1rem }.points-list { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr }
+.points-list span { text-align:center;background:white;border:1px solid var(--line);border-radius:7px;padding:8px 3px }.points-list .match { border-color:var(--amber);background:#fff0d4 }
+.result { text-align:center;padding:clamp(30px,5vw,60px) 16px }.result .actions { justify-content:center }.result p { margin-top:12px }.result-mark { display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--teal);font-size:1.65rem;margin-bottom:12px }
+@media(max-width:720px) {
+ .wrap { width:min(100% - 24px,550px) } main { padding:20px 0 }.mast { margin-bottom:16px }.mark { width:45px;height:45px }.identity { gap:9px }
+ .exercise { grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:13px;padding:16px }.prompt,.board,.controls { grid-column:1 }.board { grid-row:2 }.controls { grid-row:3 }
+ .plot { min-height:160px;padding:3px }.drawing { height:auto;max-height:315px }.progress-line { padding:11px 15px;gap:12px }.progress-track { gap:2px }.subject,.caption,.overline { font-size:.87rem }
+ .given { margin-top:8px }.question { margin-top:6px }.actions { margin-top:12px }.sheet { border-radius:14px }
+}
+.source-svg { display:block;width:100%;max-height:365px;direction:ltr;unicode-bidi:isolate;overflow:visible;font-family:"Segoe UI",Arial,sans-serif }
+.source-grid { stroke:#cededb;stroke-width:1 }
+.source-axis,.source-tick { stroke:#274f4e;stroke-width:1.65;stroke-linecap:round }
+.source-tick { stroke-width:1.2 }.source-arrow { fill:#274f4e }
+.source-line { fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round }
+.source-label,.source-number,.source-axis-name { fill:#173d3b;paint-order:stroke;stroke:#fbfdfc;stroke-width:3px;stroke-linejoin:round }
+.source-label { font-size:16px;font-weight:600 }.small .source-label { font-size:14px }.source-number { font-size:12px }.source-axis-name { font-size:16px;font-weight:700;font-style:italic }
+.known-length rect {fill:#e6f4ed;stroke:#8bb9a2;stroke-width:1}.length-label {font:600 13px "Segoe UI",Arial,sans-serif;fill:#22503f}
+.known-coordinate {font-size:13px;font-weight:700;fill:#22503f;paint-order:stroke;stroke:#f6faf7;stroke-width:3px}
+.board { background:#fbfdfc }.plot { padding:10px;min-height:230px }.plot.panels { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px }
+.source-panel { width:100%;border:1px solid #d4e4dc;border-radius:9px;background:#fff;padding:4px 3px }.source-panel figcaption { color:var(--muted);font-size:.9rem;font-weight:bold;text-align:center }
+.answer-blocks { display:grid;gap:9px }.answer-row { display:flex;direction:ltr;align-items:flex-end;justify-content:flex-start;gap:10px;max-width:100% }.answer-row strong { align-self:center;min-width:1.4em }
+.answer-row label { display:grid;gap:3px;text-align:center;font-weight:700;color:var(--muted);font-size:.94rem }.answer-row input { min-width:0;width:84px;border:1.5px solid #91ab9e;border-radius:8px;height:44px;color:var(--ink);text-align:center;font:inherit;direction:ltr }
+.options.wide { grid-template-columns:1fr }
+@media(max-width:920px){
+ .exercise:has(.panels) { grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto }
+ .exercise:has(.panels) .prompt,.exercise:has(.panels) .board,.exercise:has(.panels) .controls { grid-column:1 }
+ .exercise:has(.panels) .board { grid-row:2 }.exercise:has(.panels) .controls { grid-row:3 }
+ .source-svg.small { max-height:200px }
+}
+@media(max-width:500px){.plot.panels { grid-template-columns:1fr }}
+@media(max-width:720px){.plot { min-height:170px;padding:3px }.plot.panels { max-width:100% }.source-svg { max-height:320px }}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <header class="mast"><div class="identity"><span class="mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path opacity=".23" d="M5 12h26M5 19h26M5 26h26M10 5v26M17 5v26M24 5v26"/><path stroke-width="1.6" d="M4 25h27l-3-3m3 3-3 3M11 32V4L8 7m3-3 3 3"/><path stroke="#9ddac1" stroke-dasharray="2 2" d="M11 13h13v12"/><circle cx="24" cy="13" r="3" fill="#bdedd9" stroke="none"/></svg></span><div><p class="subject">מתמטיקה לכיתה ז׳</p><h1>מערכת הצירים</h1></div></div></header>
+ <section class="sheet" aria-label="תרגול במערכת הצירים">
+  <div class="progress-line" id="progress"><div id="counter" class="progress-text" role="status"></div><div class="progress-track" id="track" aria-hidden="true"></div></div>
+  <div class="exercise" id="exercise">
+   <section class="prompt" aria-labelledby="title"><p id="section" class="overline"></p><h2 id="title" tabindex="-1"></h2><p class="given" id="given"></p><p class="question" id="question"></p></section>
+   <figure class="board"><div class="plot" id="plot"></div></figure>
+   <div class="controls"><form id="form" novalidate><div id="entry"></div><p id="validation" class="validation" role="status"></p><div class="actions"><button type="submit" class="btn">בדיקת תשובה</button><button type="button" id="hint" class="link">רמז</button></div></form><section id="feedback" class="feedback" aria-label="משוב" hidden></section></div>
+  </div><section class="result" id="result" hidden></section>
+ </section><noscript>יש להפעיל JavaScript בדפדפן כדי לפתור את התרגילים.</noscript>
+</main>
+<script>
+"use strict";
+
+// One entry per numbered position in the practice. References follow the supplied pages.
+function originalExercises() {
+ const pairReading='בזוג סדור השיעור הראשון מתאר מיקום אופקי והשני מתאר מיקום אנכי.';
+ const axisRule='לנקודה שעל הציר האופקי יש שיעור y אפס. לנקודה שעל הציר האנכי יש שיעור x אפס.';
+ const inside='בודקים שהנקודה נמצאת בין שתי הצלעות האנכיות וגם בין שתי הצלעות האופקיות.';
+ const parallel='על ישר אנכי שיעור x קבוע. על ישר אופקי שיעור y קבוע.';
+ const quadrantsRule='הרביע הראשון נמצא מימין למעלה. ממשיכים ברביעים השני, השלישי והרביעי נגד כיוון השעון.';
+ const length='בקטע המקביל לציר מחסרים את השיעור הקטן מהגדול לאורך הציר שבו השיעורים משתנים.';
+ const rectangle='אורך ורוחב של מלבן מתקבלים מחישוב המרחקים בין קצות שתי צלעות סמוכות.';
+ const edgeAnswer=([x,y])=>((x===-5||x===2)&&y>=-2&&y<=3)||((y===-2||y===3)&&x>=-5&&x<=2);
+ const coordinateFields=[['','x','y']];
+ return [
+  {ref:'1',board:'1',title:'שיעורי נקודה',prompt:'מהם שיעורי הנקודה '+math('B')+'?',
+   options:[[-3,2],[2,-3],[-2,-4],[2,-4]].map(pair),answer:pair([-3,2]),rule:pairReading,
+   clue:'הנקודה נמצאת משמאל לציר האנכי ומעל הציר האופקי.',solution:'שלוש יחידות שמאלה ושתי יחידות למעלה נותנות '+math('B'+pair([-3,2]))+'.'},
+  {ref:'2',board:'2',title:'שתי נקודות במערכת הצירים',prompt:'איזו מהטענות הבאות נכונה?',
+   options:['P(−4, 3), Q(0, 4)','P(3, −4), Q(0, 4)','P(3, −4), Q(4, 0)','P(−4, 3), Q(4, 0)'],answer:'P(−4, 3), Q(4, 0)',rule:axisRule,
+   clue:'בדקו על איזה ציר נמצאת Q, ובאיזה רביע נמצאת P.',solution:math('P(−4, 3)')+' נמצאת ברביע השני. '+math('Q(4, 0)')+' נמצאת על החלק החיובי של ציר x.'},
+  {ref:'3ב',board:'3',title:'קריאה לפי קנה המידה',prompt:'מהם שיעורי הנקודה '+math('D')+'?',
+   options:[[-10,-15],[10,-15],[10,15],[-10,15]].map(pair),answer:pair([-10,-15]),rule:'את ההפרש בין שני סימונים ממוספרים מחלקים במספר המשבצות שביניהם.',
+   clue:'שתי משבצות מייצגות עשר יחידות. הנקודה D נמצאת מתחת לציר האופקי.',solution:math('D(−10, −15)')+' נמצאת שתי משבצות שמאלה ושלוש משבצות למטה מהראשית.'},
+  {ref:'7',board:'7',title:'נקודות בתוך מלבן',prompt:'אילו מהנקודות הבאות נמצאות בתוך המלבן? סמנו את כולן.',
+   multi:true,options:[[0,-5],[0,-2],[-5,-1.5],[1,0.8],[1,-3],[-3,-1.5]].map(pair),answer:[[0,-2],[1,-3],[-3,-1.5]].map(pair),rule:inside,
+   clue:'נקודה שעל צלע אינה נקודה פנימית. בדקו את שני השיעורים של כל נקודה.',solution:'בתוך המלבן מתקיימים '+math('−5 < x < 2')+' וגם '+math('−4 < y < 0')+'. שלוש הנקודות המתאימות הן '+[[0,-2],[1,-3],[-3,-1.5]].map(p=>math(pair(p))).join(', ')+'.'},
+  {ref:'8א',board:'8',title:'הקודקוד החסר',given:'צלעות המלבן '+math('ABCD')+' מקבילות לצירים.',prompt:'מהם שיעורי הנקודה '+math('A')+'?',
+   fields:coordinateFields,answer:[-5,3],rule:parallel,clue:'A נמצאת באותו גובה כמו B ועל אותו ישר אנכי כמו D.',
+   solution:'שיעור x של D הוא '+math('−5')+' ושיעור y של B הוא '+math('3')+', ולכן '+math('A(−5, 3)')+'.'},
+  {ref:'8ג',board:'8',title:'נקודה על צלע המלבן',given:'צלעות המלבן '+math('ABCD')+' מקבילות לצירים.',prompt:'כתבו שיעורי נקודה הנמצאת על אחת מצלעות המלבן.',
+   fields:coordinateFields,answer:[-5,0],accept:edgeAnswer,rule:parallel,clue:'אפשר לבחור צלע אנכית, לשמור על שיעור x שלה ולבחור גובה בין קצותיה.',
+   solution:'למשל, '+math('(−5, 0)')+' נמצאת על הצלע השמאלית. כל נקודה על אחת מארבע הצלעות מתאימה.'},
+  {ref:'14א',board:'14a',title:'זיהוי רביע',prompt:'איזה רביע מסומן במערכת הצירים?',
+   options:quadrantNames,answer:quadrantNames[3],quadrantHint:4,rule:quadrantsRule,clue:'השטח הצבוע נמצא מימין לציר האנכי ומתחת לציר האופקי.',solution:'זהו הרביע הרביעי. שיעור x חיובי ושיעור y שלילי.'},
+  {ref:'15ג',board:'15',title:'נקודה על הציר',prompt:'באיזו נקודה שיעור ה־'+math('y')+' שווה לאפס?',
+   options:['A','B','C','D','E'],answer:'E',rule:axisRule,clue:'חפשו את הקודקוד של הקו השבור שנמצא על הציר האופקי.',solution:'הנקודה E מונחת על ציר x ולכן שיעור y שלה הוא אפס.'},
+  {ref:'16ב · A',board:'16',title:'שיעורים אפשריים לנקודה',prompt:'בחרו את השיעורים האפשריים עבור הנקודה '+math('A')+'.',
+   options:[[-2,-7],[-2,7],[7,-2],[-7,-2]].map(pair),answer:pair([7,-2]),quadrantHint:4,rule:quadrantsRule,
+   clue:'A נמצאת ברביע הרביעי. בדקו את סימני שני השיעורים בכל הצעה.',solution:'מבין ההצעות, רק '+math('(7, −2)')+' מתאימה לנקודה שמימין לציר y ומתחת לציר x.'},
+  {ref:'18',board:'18',title:'מיון נקודות לרביעים',prompt:'באיזה רביע נמצא מספר הנקודות הגדול ביותר? נסו לענות בלי לסמן את הנקודות.',
+   options:quadrantNames,answer:quadrantNames[2],quadrantHint:3,rule:'ממיינים לפי הסימנים של x ושל y וסופרים בכל קבוצה.',
+   clue:'ספרו כמה זוגות מכילים שני שיעורים שליליים והשוו לשאר הקבוצות.',solution:'ברביע השלישי נמצאות '+[[-6,-7],[-3,-2],[-2,-3]].map(p=>math(pair(p))).join(', ')+'. בכל רביע אחר נמצאות שתי נקודות.'},
+  {ref:'23א',board:'23a',title:'אורכי קטעים על הרשת',given:'כל משבצת מייצגת יחידה אחת.',prompt:'חשבו את אורך הקטע '+math('AB')+' ואת אורך הקטע '+math('CD')+'.',
+   fields:[['','AB','CD']],answer:[4,3],measure:'אורך',rule:length,clue:'סופרים מרווחים בין קצות הקטע. AB אופקי ו־CD אנכי.',
+   solution:math('AB = 4')+' יחידות אורך ו־'+math('CD = 3')+' יחידות אורך.'},
+  {ref:'24ב',board:'24',title:'השוואת אורכי קטעים',prompt:'באילו שני שרטוטים התקבלו קטעים באורך זהה?',
+   options:['1','2','3','4'],multi:true,answer:['2','4'],rule:length,clue:'לכל אחד מארבעת הקטעים חשבו את ההפרש בשיעור המשתנה.',
+   solution:'אורכי הקטעים בשרטוטים 1 עד 4 הם בהתאמה '+math('6, 5, 4, 5')+'. בשרטוטים 2 ו־4 האורך הוא 5 יחידות.'},
+  {ref:'25א · MN',board:'25a',title:'אורך קטע אנכי',prompt:'חשבו את אורך הקטע '+math('MN')+' ביחידות אורך.',
+   fields:[['','MN']],answer:[5],measure:'אורך',rule:length,clue:'לנקודות M ו־N אותו שיעור x. השוו את שיעורי y שלהן.',solution:math('MN = 2 − (−3) = 5')+' יחידות אורך.'},
+  {ref:'25ב · PQ',board:'25b',title:'אורך קטע אופקי',prompt:'חשבו את אורך הקטע '+math('PQ')+' ביחידות אורך.',
+   fields:[['','PQ']],answer:[9],measure:'אורך',rule:length,clue:'הקטע עובר משמאל לציר האנכי אל ימינו. השוו את שיעורי x של קצותיו.',solution:math('PQ = 3 − (−6) = 9')+' יחידות אורך.'},
+  {ref:'26א',board:'26',title:'קודקודי המלבן',prompt:'כתבו את שיעורי הנקודות '+math('A, B, C, D')+'.',
+   fields:['A','B','C','D'].map(n=>[n,'x','y']),answer:[-3,3,4,3,4,-2,-3,-2],rule:pairReading,clue:'לשני הקודקודים העליונים אותו גובה, ולשני הקודקודים השמאליים אותו שיעור x.',
+   solution:['A(−3, 3)','B(4, 3)','C(4, −2)','D(−3, −2)'].map(math).join(', ')+'.'},
+  {ref:'26ד(3)',board:'26',title:'שטח המלבן',prompt:'חשבו את שטח המלבן '+math('ABCD')+'.',
+   fields:[['','יחידות שטח']],answer:[35],measure:'שטח',rule:rectangle+' כדי למצוא שטח, כופלים אותם.',
+   clue:'הצלע האופקית באורך 7 יחידות והצלע האנכית באורך 5 יחידות.',solution:math('7 × 5 = 35')+' יחידות שטח.'},
+  {ref:'26ד(4)',board:'26',title:'היקף המלבן',prompt:'חשבו את היקף המלבן '+math('ABCD')+'.',
+   fields:[['','יחידות אורך']],answer:[24],measure:'היקף',rule:'היקף הוא סכום אורכי כל צלעות המלבן.',
+   clue:'יש שתי צלעות באורך 7 ושתי צלעות באורך 5.',solution:math('2 × (7 + 5) = 24')+' יחידות אורך.'},
+  {ref:'30ב',board:'30b',title:'השלמת השיעורים החסרים',given:'הקטע '+math('AC')+' מקביל לציר x והקטע '+math('AB')+' מקביל לציר y.',prompt:'השלימו את שיעורי הנקודה '+math('A')+'.',
+   fields:coordinateFields,answer:[-3,-2],rule:parallel,clue:'A נמצאת על אותו ישר אנכי כמו B ובאותו גובה כמו C.',
+   solution:'השיעור האופקי מתקבל מ־B והאנכי מ־C, ולכן '+math('A(−3, −2)')+'.'},
+  {ref:'34ב',board:'34',title:'שיעורי קצה הקטע',given:'הקטע '+math('AB')+' מקביל לציר x. נתון '+math('B(−5, 4)')+' ושיעור x של A הוא 3. הקטע '+math('AC')+' מקביל לציר y ואורכו 7 יחידות.',
+   prompt:'כתבו את שיעורי הנקודה '+math('C')+'.',fields:coordinateFields,answer:[3,-3],rule:parallel,
+   clue:'A באותו גובה כמו B. לפי השרטוט יורדים מ־A אל C.',solution:'מתחילים ב־'+math('A(3, 4)')+' ויורדים 7 יחידות. '+math('4 − 7 = −3')+', ולכן '+math('C(3, −3)')+'.'},
+  {ref:'35ב',board:'35',title:'קודקוד בקצה צלע',given:'נתון '+math('A(5, −1)')+' ו־'+math('B(5, 7)')+'. הקטעים AB ו־AC הם צלעות של מלבן. הצלע AC מקבילה לציר x ואורכה 11 יחידות.',
+   prompt:'כתבו את שיעורי הנקודה '+math('C')+'.',fields:coordinateFields,answer:[-6,-1],rule:parallel,
+   clue:'לפי השרטוט C נמצאת משמאל ל־A. בתנועה שמאלה מקטינים את שיעור x.',solution:math('5 − 11 = −6')+'. הגובה נשאר '+math('−1')+', ולכן '+math('C(−6, −1)')+'.'}
+ ];
+}
+
+// Saved values below 32 belonged to the older rotation between source exercises.
+const firstCoordinateVariant=32, coordinateVariantCount=8192;
+
+function restoreCoordinateQuestion(index,variant){
+ const original=bank[index];
+ if(!variant||variant>=firstCoordinateVariant+coordinateVariantCount)return original;
+ if(variant<firstCoordinateVariant){
+  return nextCoordinateVariant(index,original,(index*97+variant*613)%coordinateVariantCount);
+ }
+ // A saved variant recreates both the drawing and its answer, independently of other retries.
+ let state=variant+65537*index;
+ function integer(low,high){
+  state=(state+0x6d2b79f5)>>>0;
+  let bits=Math.imul(state^(state>>>15),1|state);
+  bits^=bits+Math.imul(bits^(bits>>>7),61|bits);
+  return low+Math.floor((((bits^(bits>>>14))>>>0)/4294967296)*(high-low+1));
+ }
+ function shuffle(items){
+  const result=items.slice();
+  for(let i=result.length-1;i>0;i--){
+   const j=integer(0,i);
+   [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+ }
+ const q={...original,variant,drawing:{...sourceBoards[original.board]}};
+ const board=q.drawing;
+ const named=(letter,point)=>math(letter+pair(point));
+ const signs=n=>quadrants[n-1];
+ const signText=n=>{
+  const [x,y]=signs(n);
+  return 'שיעור x '+(x>0?'חיובי':'שלילי')+' ושיעור y '+(y>0?'חיובי':'שלילי');
+ };
+ function coordinateChoices(points){
+  q.answer=pair(points[0]);
+  q.options=shuffle(points.map(pair));
+ }
+ function subtraction(name,high,low){
+  return math(name+' = '+num(high)+' − '+(low<0?'('+num(low)+')':num(low))+' = '+num(high-low))+' יחידות אורך.';
+ }
+ switch(original.board){
+ case '1': {
+  const [sx,sy]=signs(integer(2,4));
+  const [a,b]=shuffle([2,3,4,5]);
+  const x=sx*a,y=sy*b;
+  board.points={B:[x,y]};
+  coordinateChoices([[x,y],[y,x],[-x,-y],[-y,-x]]);
+  q.clue='בדקו לאיזה כיוון זזים מהראשית בכל אחד מהצירים כדי להגיע אל B.';
+  q.solution='מהראשית זזים '+a+' יחידות '+(x<0?'שמאלה':'ימינה')+' ו־'+b+' יחידות '+(y<0?'למטה':'למעלה')+', ולכן '+named('B',[x,y])+'.';
+  break;
+ }
+ case '2': {
+  const P=[-integer(2,5),integer(1,5)], Q=[(integer(0,1)?1:-1)*integer(2,5),0];
+  board.points={P,Q};
+  const statement=(p,qPoint)=>'P'+pair(p)+', Q'+pair(qPoint);
+  const swap=([x,y])=>[y,x];
+  q.answer=statement(P,Q);
+  q.options=shuffle([q.answer,statement(swap(P),Q),statement(P,swap(Q)),statement(swap(P),swap(Q))]);
+  q.solution=named('P',P)+' נמצאת ברביע השני. '+named('Q',Q)+' נמצאת על ציר x, ולכן שיעור y שלה הוא אפס.';
+  break;
+ }
+ case '3': {
+  const x=-5*integer(2,5),y=-5*integer(1,4);
+  board.points={C:[5*integer(1,4),-5*integer(1,4)],D:[x,y],E:[-5*integer(2,6),5*integer(1,4)]};
+  coordinateChoices([[x,y],[-x,y],[-x,-y],[x,-y]]);
+  q.solution='כל משבצת מייצגת 5 יחידות. שיעור x הוא '+math(num(x))+' ושיעור y הוא '+math(num(y))+', ולכן '+named('D',[x,y])+'.';
+  break;
+ }
+ case '7': {
+  const left=-integer(2,5),right=integer(2,4),bottom=-integer(3,5);
+  board.points={TL:[left,0],TR:[right,0],BR:[right,bottom],BL:[left,bottom]};
+  board.range=[left-1.5,right+1.5,bottom-1.4,1.4];
+  const inside=[[0,bottom+1],[right-1,-1],[left+1,-1.5]];
+  const outside=[[0,bottom-1],[left,-1.5],[right-1,0.8]];
+  q.answer=inside.map(pair);
+  q.options=shuffle([...q.answer,...outside.map(pair)]);
+  q.solution='בתוך המלבן מתקיימים '+math(num(left)+' < x < '+right)+' וגם '+math(num(bottom)+' < y < 0')+'. הנקודות המתאימות הן '+inside.map(p=>math(pair(p))).join(', ')+'.';
+  break;
+ }
+ case '8': {
+  const left=-integer(2,6),right=integer(1,4),bottom=-integer(1,4),top=integer(2,5);
+  board.points={B:[right,top],C:[right,bottom],D:[left,bottom]};
+  board.range=[left-1.4,right+1.6,bottom-1.3,top+1.2];
+  if(original.accept){
+   q.answer=[left,0];
+   q.accept=([x,y])=>((x===left||x===right)&&y>=bottom&&y<=top)||((y===bottom||y===top)&&x>=left&&x<=right);
+   q.solution='למשל, '+math(pair(q.answer))+' נמצאת על הצלע השמאלית. כל נקודה על אחת מארבע הצלעות מתאימה.';
+  }else{
+   q.answer=[left,top];
+   q.solution='שיעור x של D הוא '+math(num(left))+' ושיעור y של B הוא '+math(num(top))+', ולכן '+named('A',q.answer)+'.';
+  }
+  break;
+ }
+ case '14a': {
+  const n=integer(1,4);
+  board.shade=n;q.quadrantHint=n;q.answer=quadrantNames[n-1];
+  q.clue='בדקו באיזה צד של כל ציר נמצא השטח הצבוע.';
+  q.solution='זהו '+q.answer+'. '+signText(n)+'.';
+  break;
+ }
+ case '15': {
+  const letters=['A','B','C','D','E'],zero=integer(0,4);
+  const xs=[-integer(3,4),-integer(1,2),0,integer(1,2),integer(3,4)];
+  const ys=[-integer(1,2),integer(2,4),integer(1,2),integer(2,4),-integer(1,2)];
+  ys[zero]=0;
+  board.points=Object.fromEntries(letters.map((n,i)=>[n,[xs[i],ys[i]]]));
+  board.range=[-4.7,4.7,-2.7,4.7];
+  q.answer=letters[zero];
+  q.solution='הנקודה '+math(q.answer)+' מונחת על ציר x ולכן שיעור y שלה הוא אפס.';
+  break;
+ }
+ case '16': {
+  const regions=shuffle([2,3,4]);
+  board.points=Object.fromEntries(['A','B','C'].map((letter,i)=>{
+   const [sx,sy]=signs(regions[i]);
+   return [letter,[sx*integer(38,80),sy*integer(12,26)]];
+  }));
+  const [a,b]=shuffle([2,3,4,5,6,7,8,9]),n=regions[0];
+  const possible=quadrants.map(([sx,sy])=>pair([sx*a,sy*b]));
+  q.answer=possible[n-1];q.options=shuffle(possible);q.quadrantHint=n;
+  q.clue='בדקו את סימני שני השיעורים לפי המיקום של A ביחס לצירים.';
+  q.solution='בנקודה A '+signText(n)+'. מבין ההצעות מתאימה '+math(q.answer)+'.';
+  break;
+ }
+ case '18': {
+  const winner=integer(1,4),regions=shuffle([1,1,2,2,3,3,4,4,winner]);
+  const magnitudes=shuffle([1,2,3,4,5,6,7,8,9]);
+  board.list=regions.map((n,i)=>{
+   const [sx,sy]=signs(n);
+   return [sx*magnitudes[i],sy*integer(1,10)];
+  });
+  q.quadrantHint=winner;q.answer=quadrantNames[winner-1];
+  q.clue='ספרו כמה נקודות מתאימות לכל צירוף של סימנים.';
+  q.solution=q.answer+' מכיל את שלוש הנקודות '+board.list.filter(p=>quadrant(p)===winner).map(p=>math(pair(p))).join(', ')+'. בכל רביע אחר נמצאות שתי נקודות.';
+  break;
+ }
+ case '23a': {
+  const x=integer(0,2),y=-integer(1,2),left=-integer(1,3),height=integer(2,5),width=integer(2,5);
+  board.points={A:[x,y],B:[x+width,y],C:[left,height],D:[left,0]};
+  board.range=[left-1,x+width+1,-3.4,height+1];
+  q.answer=[width,height];
+  q.solution=math('AB = '+width)+' יחידות אורך ו־'+math('CD = '+height)+' יחידות אורך.';
+  break;
+ }
+ case '24': {
+  const order=shuffle([0,1,2,3]),[matched,other,last]=shuffle([3,4,5,6,7]);
+  const lengths=[];
+  order.forEach((panel,i)=>{lengths[panel]=[matched,matched,other,last][i];});
+  board.panels=board.panels.map((panel,i)=>{
+   const length=lengths[i];
+   let A,B;
+   if(i===0||i===3){
+    const x=i===0?0:-integer(1,2),y=i===0?-integer(1,3):integer(1,2);
+    A=[x,y];B=[x+length,y];
+   }else{
+    const x=i===1?-integer(1,3):integer(1,2),top=integer(1,length-1);
+    A=[x,top];B=[x,top-length];
+   }
+   const range=[Math.min(-1,A[0],B[0])-1.3,Math.max(1,A[0],B[0])+1.3,Math.min(-1,A[1],B[1])-1.1,Math.max(1,A[1],B[1])+1.1];
+   return {...panel,range,points:{A,B}};
+  });
+  q.answer=q.options.filter((n,i)=>lengths[i]===matched);
+  q.solution='אורכי הקטעים בשרטוטים 1 עד 4 הם בהתאמה '+math(lengths.join(', '))+'. בשרטוטים '+q.answer.join(' ו־')+' האורך הוא '+matched+' יחידות.';
+  break;
+ }
+ case '25a': {
+  const x=-integer(2,4),top=integer(1,4),bottom=-integer(1,4);
+  board.points={...board.points,M:[x,top],N:[x,bottom]};
+  q.answer=[top-bottom];q.solution=subtraction('MN',top,bottom);
+  break;
+ }
+ case '25b': {
+  const left=-integer(3,7),right=integer(1,4),y=-integer(1,3);
+  board.points={...board.points,P:[left,y],Q:[right,y]};
+  q.answer=[right-left];q.solution=subtraction('PQ',right,left);
+  break;
+ }
+ case '26': {
+  const left=-integer(1,4),right=integer(1,4),bottom=-integer(1,3),top=integer(1,4);
+  const points={A:[left,top],B:[right,top],C:[right,bottom],D:[left,bottom]};
+  board.points=points;
+  const width=right-left,height=top-bottom;
+  if(original.measure==='שטח'){
+   q.answer=[width*height];
+   q.clue='הצלע האופקית באורך '+width+' יחידות והצלע האנכית באורך '+height+' יחידות.';
+   q.solution=math(width+' × '+height+' = '+q.answer[0])+' יחידות שטח.';
+  }else if(original.measure==='היקף'){
+   q.answer=[2*(width+height)];
+   q.clue='יש שתי צלעות באורך '+width+' ושתי צלעות באורך '+height+'.';
+   q.solution=math('2 × ('+width+' + '+height+') = '+q.answer[0])+' יחידות אורך.';
+  }else{
+   q.answer=Object.values(points).flat();
+   q.solution=Object.entries(points).map(([letter,p])=>named(letter,p)).join(', ')+'.';
+  }
+  break;
+ }
+ case '30b': {
+  const left=-integer(1,5),right=integer(1,4),top=integer(1,5),bottom=-integer(1,4);
+  board.points={B:[left,top],A:[left,bottom],C:[right,bottom]};
+  board.range=[left-1.5,right+1.5,bottom-1.4,top+1.3];
+  q.answer=board.points.A;
+  q.solution='השיעור האופקי מתקבל מ־B והאנכי מ־C, ולכן '+named('A',q.answer)+'.';
+  break;
+ }
+ case '34': {
+  const x=integer(1,5),top=integer(1,5),bottom=-integer(1,5),left=-integer(2,6);
+  const A=[x,top],B=[left,top],C=[x,bottom],length=top-bottom;
+  board.points={B,A,C};board.overrides={B:'B'+pair(B)};board.range=[left-1,x+1.3,bottom-1.2,top+1.2];
+  q.given='הקטע '+math('AB')+' מקביל לציר x. נתון '+named('B',B)+' ושיעור x של A הוא '+x+'. הקטע '+math('AC')+' מקביל לציר y ואורכו '+length+' יחידות.';
+  q.answer=C;q.solution='מתחילים ב־'+named('A',A)+' ויורדים '+length+' יחידות. '+math(top+' − '+length+' = '+num(bottom))+', ולכן '+named('C',C)+'.';
+  break;
+ }
+ case '35': {
+  const x=integer(2,6),top=integer(2,7),bottom=-integer(1,4),left=-integer(2,7);
+  const A=[x,bottom],B=[x,top],C=[left,bottom],length=x-left;
+  board.points={B,A,C};board.overrides={B:'B'+pair(B),A:'A'+pair(A)};board.range=[left-1,x+1.5,bottom-1.4,top+1.2];
+  q.given='נתון '+named('A',A)+' ו־'+named('B',B)+'. הקטעים AB ו־AC הם צלעות של מלבן. הצלע AC מקבילה לציר x ואורכה '+length+' יחידות.';
+  q.answer=C;q.solution=math(x+' − '+length+' = '+num(left))+'. הגובה נשאר '+math(num(bottom))+', ולכן '+named('C',C)+'.';
+  break;
+ }
+ default: throw new Error('Missing coordinate exercise '+original.ref);
+ }
+ return q;
+}
+
+function nextCoordinateVariant(index,previous,start=Math.floor(Math.random()*coordinateVariantCount)){
+ const previousAnswer=JSON.stringify(previous.answer);
+ for(let offset=0;offset<coordinateVariantCount;offset++){
+  const code=firstCoordinateVariant+(start+offset)%coordinateVariantCount;
+  const candidate=restoreCoordinateQuestion(index,code);
+  // In the qualitative exercises, changing the quadrant or labelled vertex matters as well.
+  if(candidate.quadrantHint&&candidate.quadrantHint===previous.quadrantHint)continue;
+  if(JSON.stringify(candidate.answer)!==previousAnswer)return candidate;
+ }
+ throw new Error('No distinct coordinate variant for '+previous.ref);
+}
+</script>
+<script>
+"use strict";
+
+// Grid spacing, ticks and printed labels are independent features in the source diagrams.
+const sourceBoards={
+ '1':{range:[-5.7,5.7,-5.5,5.5],grid:1,ticks:1,numbers:1,ink:'#af296e',points:{B:[-3,2]},place:{B:'n'}},
+ '2':{range:[-5.7,5.7,-5.5,5.5],grid:1,ticks:1,numbers:1,ink:'#af296e',points:{P:[-4,3],Q:[4,0]},place:{P:'n',Q:'n'}},
+ '3':{range:[-37,27,-27,27],grid:5,ticks:10,numbers:10,ink:'#257348',points:{C:[10,-10],D:[-10,-15],E:[-20,10]},place:{C:'e',D:'w',E:'n'}},
+ '7':{range:[-6.4,3.5,-5.4,1.4],points:{TL:[-5,0],TR:[2,0],BR:[2,-4],BL:[-5,-4]},labels:'pairs',fill:['TL','TR','BR','BL'],fillColor:'#ffebae',ink:'#8f601b',lines:['TL TR BR BL TL'],place:{TL:'n',TR:'n',BR:'s',BL:'s'}},
+ '8':{range:[-6.4,4.4,-3.3,4.2],points:{B:[2,3],C:[2,-2],D:[-5,-2]},labels:'coords',lines:['B C D'],place:{B:'n',C:'s',D:'s'}},
+ '14a':{range:[-3,3,-2.5,2.5],shade:4},
+ '15':{range:[-3.7,3.7,-1.7,4.5],grid:1,points:{A:[-3,-1],B:[-1,3],C:[0,2],D:[1,3],E:[3,0]},lines:['A B C D E'],place:{A:'s',B:'n',C:'se',D:'n',E:'s'}},
+ // Positions in this uncalibrated drawing describe direction only. No numerical labels are supplied.
+ '16':{range:[-95,95,-38,38],qualitative:true,points:{A:[82,-23],B:[-84,21],C:[-34,-10]},place:{A:'s',B:'n',C:'s'}},
+ '18':{list:[[-6,-7],[10,-10],[3,5],[-3,-2],[-2,-3],[-5,3],[10,-4],[-4,10],[2,7]]},
+ '23a':{range:[-3,6,-3,5],grid:1,ticks:1,points:{A:[1,-2],B:[5,-2],C:[-2,3],D:[-2,0]},ink:'#258357',lines:['A B','C D'],place:{A:'n',B:'n',C:'n',D:'nw'}},
+ '24':{panels:[
+  {range:[-2,7,-3.1,3.4],points:{A:[0,-2],B:[6,-2]},place:{A:'s',B:'s'}},
+  {range:[-3.8,1.6,-3.1,4],points:{A:[-2,3],B:[-2,-2]},place:{A:'n',B:'s'}},
+  {range:[-2,3.2,-2.6,4],points:{A:[1,3],B:[1,-1]},place:{A:'n',B:'s'}},
+  {range:[-2.8,5.2,-2.5,3],points:{A:[-1,1],B:[4,1]},place:{A:'n',B:'n'}}
+ ]},
+ '25a':{range:[-11.8,6.5,-4.2,6],labels:'coords',ink:'#a14f35',points:{A:[1,5],B:[1,1],M:[-2,2],N:[-2,-3],P:[-10,4],Q:[-10,-2],K:[5,-1],L:[5,-3]},lines:['A B','M N','P Q','K L'],place:{A:'ne',B:'e',M:'nw',N:'sw',P:'ne',Q:'se',K:'e',L:'se'}},
+ '25b':{range:[-7.2,5.3,-3.1,6],labels:'coords',ink:'#a14f35',points:{A:[1,5],B:[2,5],M:[-2,4],N:[2,4],C:[-2,1],D:[3,1],P:[-6,-2],Q:[3,-2]},lines:['A B','M N','C D','P Q'],place:{A:'n',B:'e',M:'w',N:'e',C:'w',D:'e',P:'s',Q:'s'}},
+ '26':{range:[-5.4,5.4,-4.6,5.4],grid:1,ticks:1,points:{A:[-3,3],B:[4,3],C:[4,-2],D:[-3,-2]},fill:['A','B','C','D'],fillColor:'#d8ebfa',lines:['A B C D A'],place:{A:'n',B:'n',C:'s',D:'s'}},
+ '30b':{range:[-4.5,2.5,-3.4,4.3],points:{B:[-3,3],A:[-3,-2],C:[1,-2]},labels:'coords',overrides:{A:'A( __ , __ )'},lines:['B A C'],place:{B:'n',A:'s',C:'se'}},
+ '34':{range:[-6,4.3,-4.2,5.2],points:{B:[-5,4],A:[3,4],C:[3,-3]},overrides:{B:'B(−5, 4)'},ink:'#a14f35',lines:['B A C'],place:{B:'n',A:'ne',C:'se'}},
+ '35':{range:[-7,6.5,-2.5,8.2],points:{B:[5,7],A:[5,-1],C:[-6,-1]},overrides:{B:'B(5, 7)',A:'A(5, −1)'},ink:'#a14f35',lines:['B A C'],place:{B:'n',A:'s',C:'s'}}
+};
+
+sourceBoards['23b']={...sourceBoards['23a'],range:[-3.4,5,-2.6,5],points:{A:[-1,4],B:[-1,2],C:[3,-1],D:[-2,-1]},place:{A:'nw',B:'sw',C:'s',D:'s'}};
+sourceBoards['23c']={...sourceBoards['23a'],range:[-6,3.4,-3,5],points:{A:[1,4],B:[1,-2],C:[2,1],D:[-5,1]},place:{A:'nw',B:'se',C:'n',D:'n'}};
+sourceBoards['30a']={...sourceBoards['30b'],range:[-5.5,2.5,-2.5,5.4],points:{A:[1,4],B:[1,-1],C:[-4,4]},place:{A:'ne',B:'s',C:'n'}};
+sourceBoards['30c']={...sourceBoards['30b'],range:[-3.5,4.5,-4.4,6.4],points:{A:[-2,5],B:[-2,-3],C:[3,5]},place:{A:'n',B:'s',C:'n'}};
+
+function graphSvg(board,small=false) {
+ const w=small?270:462,h=small?200:310;
+ const [left,right,bottom,top]=board.range;
+ const mx=small?30:48,my=small?27:34;
+ const scale=Math.min((w-2*mx)/(right-left),(h-2*my)/(top-bottom));
+ const ox=w/2-(left+right)*scale/2,oy=h/2+(bottom+top)*scale/2;
+ const X=x=>ox+x*scale,Y=y=>oy-y*scale;
+ const x0=X(left),x1=X(right),y0=Y(top),y1=Y(bottom);
+ const ink=board.ink||'#286592',points=board.points||{};
+ const line=(x,y,a,b,cls)=>'<line class="'+cls+'" x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'"/>';
+ const txt=(x,y,s,cls,anchor='middle')=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+ const multiples=(min,max,increment)=>{
+  const values=[];
+  if(increment)for(let i=Math.ceil(min/increment);i<=Math.floor(max/increment);i++)values.push(i*increment);
+  return values;
+ };
+ const coords=names=>names.map(n=>X(points[n][0])+','+Y(points[n][1])).join(' ');
+ let body='';
+ if(board.shade){
+  const [sx,sy]=quadrants[board.shade-1];
+  const edgeX=sx>0?x1-5:x0+5,edgeY=sy>0?y0+4:y1-4;
+  body+='<rect x="'+Math.min(ox,edgeX)+'" y="'+Math.min(oy,edgeY)+'" width="'+Math.abs(edgeX-ox)+'" height="'+Math.abs(edgeY-oy)+'" fill="#f9dfa0"/>';
+ }
+ if(board.fill)body+='<polygon points="'+coords(board.fill)+'" fill="'+board.fillColor+'"/>';
+ for(const x of multiples(left,right,board.grid))if(x)body+=line(X(x),y0,X(x),y1,'source-grid');
+ for(const y of multiples(bottom,top,board.grid))if(y)body+=line(x0,Y(y),x1,Y(y),'source-grid');
+ body+=line(x0-5,oy,x1+8,oy,'source-axis')+line(ox,y1+5,ox,y0-8,'source-axis');
+ body+='<path class="source-arrow" d="M'+(x1+3)+' '+(oy-3.5)+'l7 3.5-7 3.5z M'+(ox-3.5)+' '+(y0-3)+'l3.5-7 3.5 7z"/>';
+ body+=txt(x1+17,oy+5,'x','source-axis-name')+txt(ox-9,y0-9,'y','source-axis-name');
+ const occupied=[[x1+7,oy-16,x1+29,oy+11],[ox-19,y0-28,ox+1,y0-3]];
+ for(const x of multiples(left,right,board.ticks)){
+  if(!x)continue;
+  body+=line(X(x),oy-3,X(x),oy+3,'source-tick');
+  if(board.numbers && x%board.numbers===0){body+=txt(X(x),oy+14,num(x),'source-number');occupied.push([X(x)-10,oy+1,X(x)+10,oy+18]);}
+ }
+ for(const y of multiples(bottom,top,board.ticks)){
+  if(!y)continue;
+  body+=line(ox-3,Y(y),ox+3,Y(y),'source-tick');
+  if(board.numbers && y%board.numbers===0){
+   const baseline=Y(y)+(y===-1?10:4);
+   body+=txt(ox-7,baseline,num(y),'source-number','end');occupied.push([ox-31,baseline-13,ox-4,baseline+3]);
+  }
+ }
+ for(const x of board.knownX||[]){
+  body+=txt(X(x),oy+16,num(x),'known-coordinate');
+  occupied.push([X(x)-12,oy+1,X(x)+12,oy+21]);
+ }
+ for(const y of board.knownY||[]){
+  body+=txt(ox-7,Y(y)+5,num(y),'known-coordinate','end');
+  occupied.push([ox-30,Y(y)-12,ox-4,Y(y)+10]);
+ }
+ const strokes=[[x0,oy,x1+8,oy],[ox,y1,ox,y0-8]];
+ for(const names of board.lines||[]){
+  const path=names.split(' ');
+  body+='<polyline class="source-line" style="stroke:'+ink+'" points="'+coords(path)+'"/>';
+  for(let i=1;i<path.length;i++){
+   const a=points[path[i-1]],b=points[path[i]];
+   strokes.push([X(a[0]),Y(a[1]),X(b[0]),Y(b[1])]);
+  }
+ }
+ const fontSize=small?14:16;
+ const measure=document.createElement('canvas').getContext('2d');measure.font='600 '+fontSize+'px "Segoe UI", Arial, sans-serif';
+ for(const [x,y] of Object.values(points))occupied.push([X(x)-5,Y(y)-5,X(x)+5,Y(y)+5]);
+ const overlap=([a,b,c,d],[e,f,g,h])=>a<g&&e<c&&b<h&&f<d;
+ const desc=[];
+ for(const [n,p] of Object.entries(points)){
+  const x=X(p[0]),y=Y(p[1]);
+  const s=board.overrides?.[n]??(board.labels==='coords'?n+pair(p):board.labels==='pairs'?pair(p):n);
+  body+='<circle cx="'+x+'" cy="'+y+'" r="3.8" fill="'+ink+'" stroke="white" stroke-width="1.2"/>';
+  const width=Math.ceil(measure.measureText(s).width), gap=7;
+  const offsets={n:[-width/2,-12],s:[-width/2,fontSize+8],e:[gap,5],w:[-width-gap,5],ne:[gap,-7],nw:[-width-gap,-7],se:[gap,fontSize],sw:[-width-gap,fontSize]};
+  const preferred=board.place?.[n]||'ne';
+  const candidates=[preferred,...Object.keys(offsets).filter(k=>k!==preferred)].map(k=>[x+offsets[k][0],y+offsets[k][1]]);
+  const box=([a,b])=>[a-2,b-fontSize,a+width+2,b+5];
+  const valid=candidates.filter(pos=>{const r=box(pos);return r[0]>=0&&r[1]>=0&&r[2]<=w&&r[3]<=h&&!occupied.some(o=>overlap(o,r));});
+  function crossesLine(pos){
+   const [l,t,r,b]=box(pos);
+   return strokes.some(([x1,y1,x2,y2])=>{
+    const steps=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/4));
+    for(let i=0;i<=steps;i++){const x=x1+(x2-x1)*i/steps,y=y1+(y2-y1)*i/steps;if(l<x&&x<r&&t<y&&y<b)return true;}
+    return false;
+   });
+  }
+  const pos=valid.find(p=>!crossesLine(p))||valid[0]||candidates[0];
+  occupied.push(box(pos));body+=txt(pos[0],pos[1],s,'source-label','start');
+  if(board.grid && !board.labels)desc.push(n+' '+pair(p));
+  else if(board.qualitative)desc.push(n+' '+quadrantNames[quadrant(p)-1]);
+  else desc.push(s);
+ }
+ const positions=['מימין למעלה','משמאל למעלה','משמאל למטה','מימין למטה'];
+ for(const edge of board.dimensions||[]){
+  const [a,b]=[points[edge[0]],points[edge[1]]];
+  const cx=(X(a[0])+X(b[0]))/2,cy=(Y(a[1])+Y(b[1]))/2;
+  const length=Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]);
+  const label=edge+' = '+length,width=measure.measureText(label).width+13;
+  const offsets=a[0]===b[0]?[[width/2+8,0],[-width/2-8,0],[width/2+8,-15],[-width/2-8,15]]:[[0,-15],[0,17],[0,-31],[0,32]];
+  const candidates=offsets.map(([dx,dy])=>[Math.max(width/2+2,Math.min(w-width/2-2,cx+dx)),cy+dy]);
+  const bounds=([x,y])=>[x-width/2,y-11,x+width/2,y+11];
+  const [x,y]=candidates.find(p=>{const r=bounds(p);return r[1]>=1&&r[3]<h&&!occupied.some(o=>overlap(r,o));})||candidates[0];
+  occupied.push(bounds([x,y]));
+  body+='<g class="known-length"><rect x="'+(x-width/2)+'" y="'+(y-10)+'" width="'+width+'" height="20" rx="5"/>'+txt(x,y+5,label,'length-label')+'</g>';
+  desc.push(label);
+ }
+ const aria='מערכת צירים'+(board.grid?' עם משבצות':'')+(board.shade?' עם שטח צבוע '+positions[board.shade-1]:'')+'. '+desc.join(', ')+'.';
+ return '<svg class="source-svg'+(small?' small':'')+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+aria+'">'+body+'</svg>';
+}
+function diagram(q) {
+ const board=q.drawing||sourceBoards[q.board],slot=el('plot');
+ slot.classList.toggle('panels',!!board.panels);
+ if(board.panels)slot.innerHTML=board.panels.map((panel,i)=>'<figure class="source-panel"><figcaption>שרטוט '+(i+1)+'</figcaption>'+graphSvg({...panel,labels:'coords',ink:'#258357',lines:['A B']},true)+'</figure>').join('');
+ else if(board.list)slot.innerHTML='<div class="list-board"><h3>רשימת הנקודות</h3><div class="points-list">'+board.list.map(p=>'<span>'+math(pair(p))+'</span>').join('')+'</div></div>';
+ else slot.innerHTML=graphSvg(board);
+}
+</script>
+<script>
+"use strict";
+
+// The third item is the one-based exercise in the earlier selection that covered this part.
+function coordinateSeries(){
+ const part=(label,board,credit=0)=>({label,board,credit});
+ const letters=['א','ב','ג','ד'];
+ const forPoints=(names,label,board,credit=0)=>[...names].map(n=>part(label+' · '+n,board,credit));
+ const groups=[
+  [1,'שיעורי נקודה',[part('','1',1)]],
+  [2,'שתי נקודות במערכת הצירים',[part('','2',2)]],
+  [3,'קריאת נקודות לפי קנה המידה',[part('א','3'),part('ב','3',3),part('ג','3')]],
+  [7,'נקודות בתוך מלבן',[part('','7',4)]],
+  [8,'מלבן שצלעותיו מקבילות לצירים',[part('א','8',5),part('ב','8'),part('ג','8',6)]],
+  [14,'זיהוי רביעים',letters.map((l,i)=>part(l,'14a',i===0?7:0))],
+  [15,'נקודות על קו שבור',[...forPoints('ABCDE','א','15'),part('ב','15'),part('ג','15',8)]],
+  [16,'רביעים ושיעורים אפשריים',[...forPoints('ABC','א','16'),part('ב · A','16',9),part('ב · B','16'),part('ג','16')]],
+  [18,'מיון נקודות לרביעים',[part('','18',10)]],
+  [23,'אורכי קטעים על הרשת',['23a','23b','23c'].flatMap((b,i)=>['AB','CD'].map(n=>part(letters[i]+' · '+n,b,i===0?11:0)))],
+  [24,'השוואת אורכי קטעים',[...[1,2,3,4].map(i=>part('א · שרטוט '+i,'24')),part('ב','24',12)]],
+  [25,'אורכי קטעים המקבילים לצירים',[
+   ...['AB','MN','PQ','KL'].map(n=>part('א · '+n,'25a',n==='MN'?13:0)),
+   ...['AB','MN','CD','PQ'].map(n=>part('ב · '+n,'25b',n==='PQ'?14:0))]],
+  [26,'קודקודים, צלעות, שטח והיקף',[...forPoints('ABCD','א','26',15),part('ב','26'),part('ג','26'),
+   part('ד(1)','26'),part('ד(2)','26'),part('ד(3)','26',16),part('ד(4)','26',17)]],
+  [30,'השלמת שיעורים חסרים',[part('א · B','30a'),part('א · C','30a'),part('ב','30b',18),part('ג · A','30c'),part('ג · C','30c')]],
+  [34,'שיעורי קצות קטעים',[part('א','34'),part('ב','34',19)]],
+  [35,'צלעות מלבן וקודקודיו',[part('א','35'),part('ב','35',20)]]
+ ];
+ let offset=0;
+ return groups.map(([ref,title,parts])=>{const group={ref,title,parts,offset};offset+=parts.length;return group;});
+}
+
+function sectionRandom(seed){
+ let state=seed;
+ return (min,max)=>{
+  state=(Math.imul(state,1664525)+1013904223)>>>0;
+  return min+Math.floor(state/4294967296*(max-min+1));
+ };
+}
+const segmentNames25=['AB','MN','PQ','KL','AB','MN','CD','PQ'];
+const segmentLength=(p,n)=>Math.abs(p[n[0]][0]-p[n[1]][0])+Math.abs(p[n[0]][1]-p[n[1]][1]);
+const inQuadrant=([x,y],n)=>x!==0&&y!==0&&quadrant([x,y])===n;
+
+// Only the current part's revision is stored. Earlier parts can always reconstruct their own drawing.
+function reviseSectionBoard(ref,step,b,code){
+ const pick=sectionRandom(code*7919+ref*131+step),p=b.points;
+ const span=(axis,min,max)=>{b.range[axis]=Math.min(b.range[axis],min);b.range[axis+1]=Math.max(b.range[axis+1],max);};
+ const moveSegment=(points,n,axis,length)=>{
+  const [a,z]=n,dir=points[z][axis]>=points[a][axis]?1:-1;
+  points[z][axis]=points[a][axis]+dir*length;
+ };
+ switch(ref){
+ case 3:{
+  const n='CDE'[step];
+  p[n]=[5*(n==='C'?pick(1,4):-pick(2,5)),5*(n==='E'?pick(1,4):-pick(1,4))];break;
+ }
+ case 8:{
+  if(step===0){p.D[0]=-pick(2,6);p.B[1]=pick(2,5);}
+  p.B[0]=p.C[0]=pick(1,5);p.C[1]=p.D[1]=-pick(1,5);
+  b.range=[p.D[0]-1.5,p.B[0]+1.5,p.C[1]-1.4,p.B[1]+1.4];break;
+ }
+ case 14:b.shade=pick(1,4);break;
+ case 15:{
+  if(step<5){
+   const n='ABCDE'[step],[x,y]=p[n];
+   p[n]=[x===0?0:Math.sign(x)*(n==='A'||n==='E'?pick(3,5):pick(1,2)),Math.sign(y)*pick(1,4)];
+  }else if(step===5){
+   const below=pick(0,1)?'A':'B',other=below==='A'?'B':'A';
+   p[below][1]=-pick(1,3);p[other][1]=pick(1,4);
+  }else{
+   const old=Object.keys(p).find(n=>p[n][1]===0);
+   const opts=Object.keys(p).filter(n=>n!==old&&!inQuadrant(p[n],3));
+   const n=opts[pick(0,opts.length-1)];p[old][1]=pick(1,3);p[n][1]=0;
+  }
+  b.range=[-5.7,5.7,-4.6,4.8];break;
+ }
+ case 16:{
+  const n='ABCABC'[step],[x,y]=p[n];
+  const region=step===3||step===4?quadrant([x,y]):pick(2,4),[sx,sy]=quadrants[region-1];
+  const distance={A:[63,72],B:[45,52],C:[19,30]}[n];
+  p[n]=[sx*pick(...distance),sy*pick(12,26)];break;
+ }
+ case 23:case 25:{
+  const edge=ref===25?segmentNames25[step]:step%2?'CD':'AB';
+  const axis=p[edge[0]][0]===p[edge[1]][0]?1:0;
+  moveSegment(p,edge,axis,pick(2,ref===23?7:9));
+  const values=Object.values(p).map(pt=>pt[axis]);
+  span(axis?2:0,Math.min(...values)-1.4,Math.max(...values)+1.5);break;
+ }
+ case 24:{
+  const lengths=b.panels.map(panel=>segmentLength(panel.points,'AB'));
+  const paired=lengths.map((v,i)=>lengths.indexOf(v)!==lengths.lastIndexOf(v)?i:-1).filter(i=>i>=0);
+  const target=step===4?paired[pick(0,1)]:step;
+  const choices=paired.includes(target)?lengths.filter(n=>n!==lengths[target]):
+   [2,3,4,5,6,7,8].filter(n=>!lengths.includes(n));
+  const length=choices[pick(0,choices.length-1)],panel=b.panels[target],pts=panel.points;
+  const axis=pts.A[0]===pts.B[0]?1:0;
+  moveSegment(pts,'AB',axis,length);
+  panel.range=[Math.min(-1,pts.A[0],pts.B[0])-1.4,Math.max(1,pts.A[0],pts.B[0])+1.4,
+   Math.min(-1,pts.A[1],pts.B[1])-1.2,Math.max(1,pts.A[1],pts.B[1])+1.2];break;
+ }
+ case 26:{
+  if(step===0||step===3){p.A[0]=p.D[0]=-pick(1,5);}
+  else if([1,4,6].includes(step)){p.B[0]=p.C[0]=pick(1,5);}
+  else {p.C[1]=p.D[1]=-pick(1,5);}
+  b.range=[-6.4,6.4,-6.4,5.4];break;
+ }
+ case 30:{
+  const horizontal=step===1||step===4;
+  if(horizontal)p.A[1]=p.C[1]=pick(1,6);
+  else {p.A[0]=p.B[0]=(step===0?1:-1)*pick(1,5);if(step===2)p.A[1]=p.C[1]=-pick(1,5);}
+  const pts=Object.values(p);
+  b.range=[Math.min(-1,...pts.map(v=>v[0]))-1.5,Math.max(1,...pts.map(v=>v[0]))+1.5,
+   Math.min(-1,...pts.map(v=>v[1]))-1.4,Math.max(1,...pts.map(v=>v[1]))+1.4];break;
+ }
+ case 34:case 35:{
+  if(ref===34){
+   if(!step){p.A[1]=p.B[1]=pick(1,6);p.A[0]=p.C[0]=pick(1,5);}
+   else p.C[1]=-pick(1,6);
+  }else if(!step)p.B[1]=pick(2,8);
+  else p.C[0]=-pick(1,8);
+  const pts=Object.values(p);
+  b.range=[Math.min(-1,...pts.map(v=>v[0]))-1.4,Math.max(1,...pts.map(v=>v[0]))+1.5,
+   Math.min(-1,...pts.map(v=>v[1]))-1.4,Math.max(1,...pts.map(v=>v[1]))+1.4];break;
+ }
+ }
+}
+
+function coordinatePart(index,step,codes,solved=false){
+ const group=series[index],{ref,parts,offset}=group,part=parts[step],code=codes[offset+step];
+ if(parts.length===1){
+  const legacy=part.credit-1;
+  return code?restoreCoordinateQuestion(legacy,code):bank[legacy];
+ }
+ const b=structuredClone(sourceBoards[part.board]);
+ if(ref===14)b.shade=[4,1,3,2][step];
+ for(let i=ref===14?step:0;i<=step;i++){
+  if(parts[i].board===part.board&&codes[offset+i])reviseSectionBoard(ref,i,b,codes[offset+i]);
+ }
+ const revealed=step+Number(solved);
+ const p=b.points;
+ const q={board:part.board,drawing:b,title:group.title,variant:code};
+ const ordered=bank[0].rule,parallel=bank[4].rule,quadRule=bank[6].rule,lengthRule=bank[10].rule;
+ const named=(n)=>math(n+pair(p[n]));
+ function known(n){b.overrides={...b.overrides,[n]:n+pair(p[n])};}
+ function pairTask(n,rule=ordered){
+  q.prompt='מהם שיעורי הנקודה '+math(n)+'?';q.fields=[['','x','y']];q.answer=p[n].slice();q.rule=rule;
+  q.clue='מצאו את השיעור האופקי ואת השיעור האנכי של '+math(n)+'.';q.solution=named(n)+'.';
+ }
+ function numericTask(prompt,label,value,rule,clue,solution){
+  Object.assign(q,{prompt,fields:[['',label]],answer:[value],rule,clue,solution});
+ }
+ function lengthTask(points,edge){
+  const value=segmentLength(points,edge),[a,z]=edge,axis=points[a][0]===points[z][0]?1:0;
+  const v=points[a][axis],w=points[z][axis],lo=Math.min(v,w),hi=Math.max(v,w);
+  numericTask('מה אורך הקטע '+math(edge)+'?',edge,value,lengthRule,
+   'השוו את שיעורי '+math(axis?'y':'x')+' של שתי נקודות הקצה.',
+   math(edge+' = '+num(hi)+' − '+(lo<0?'('+num(lo)+')':num(lo))+' = '+value)+' יחידות אורך.');
+  q.measure='אורך';
+ }
+ function quadrantTask(region,prompt){
+  Object.assign(q,{prompt,options:quadrantNames,answer:quadrantNames[region-1],quadrantHint:region,rule:quadRule,
+   clue:'בדקו באיזה צד של כל אחד מהצירים נמצא הסימון.',solution:'זהו '+quadrantNames[region-1]+'.'});
+ }
+ switch(ref){
+ case 3:{
+  const n='CDE'[step];pairTask(n,bank[2].rule);
+  if(step<2){
+   const [x,y]=p[n],original=step===0?[[-10,10],[10,-10],[-10,-10],[10,10]]:[[-10,-15],[10,-15],[10,15],[-10,15]];
+   const choices=code?[[x,y],[-x,y],[x,-y],[-x,-y]]:original;
+   const shift=code%4;q.options=choices.slice(shift).concat(choices.slice(0,shift)).map(pair);q.answer=pair(p[n]);delete q.fields;
+  }
+  q.clue='כל משבצת מייצגת חמש יחידות.';q.solution=q.clue+' שיעורי הנקודה הם '+named(n)+'.';
+  break;
+ }
+ case 8:{
+  const left=p.D[0],right=p.C[0],bottom=p.D[1],top=p.B[1];
+  q.given=bank[4].given;
+  if(revealed>0){p.A=[left,top];b.lines=['A B C D A'];b.place={...b.place,A:'n'};}
+  if(!step){
+   Object.assign(q,{fields:[['','x','y']],answer:[left,top],prompt:bank[4].prompt,rule:parallel,clue:bank[4].clue,
+    solution:'ל־A אותו שיעור x כמו ל־D ואותו שיעור y כמו ל־B, ולכן '+math('A'+pair([left,top]))+'.'});
+  }else{
+   const interior=step===1,example=interior?[(left+right)/2,(bottom+top)/2]:[right,bottom/2];
+   q.prompt=interior?'כתבו שיעורי נקודה הנמצאת בתוך המלבן.':bank[5].prompt;
+   q.fields=[['','x','y']];q.answer=example;q.rule=interior?bank[3].rule:parallel;
+   q.accept=([x,y])=>interior?(left<x&&x<right&&bottom<y&&y<top):
+    ((x===left||x===right)&&bottom<=y&&y<=top)||((y===bottom||y===top)&&left<=x&&x<=right);
+   q.clue=interior?'בדקו ששני השיעורים נמצאים בין צלעות המלבן.':bank[5].clue;
+   q.solution='דוגמה לתשובה מתאימה היא '+math(pair(example))+'.';
+  }
+  break;
+ }
+ case 14:quadrantTask(b.shade,bank[6].prompt);break;
+ case 15:{
+  for(const n of 'ABCDE'.slice(0,Math.min(revealed,5)))known(n);
+  if(step<5){pairTask('ABCDE'[step]);q.given='כל משבצת מייצגת יחידה אחת.';}
+  else {
+   const third=step===5;
+   q.answer=Object.keys(p).find(n=>third?inQuadrant(p[n],3):p[n][1]===0);
+   q.prompt=third?'אילו מהנקודות נמצאות ברביע השלישי?':bank[7].prompt;
+   q.options=[...'ABCDE'];q.rule=third?quadRule:bank[7].rule;if(third)q.quadrantHint=3;
+   q.clue=third?'חפשו נקודה ששני שיעוריה שליליים.':bank[7].clue;
+   q.solution=named(q.answer)+(third?' נמצאת ברביע השלישי.':' נמצאת על ציר x.');
+  }
+  break;
+ }
+ case 16:{
+  const n='ABCABC'[step],region=quadrant(p[n]);
+  for(const name of 'ABC'.slice(0,Math.min(3,revealed)))b.overrides={...b.overrides,[name]:name+' · '+['I','II','III','IV'][quadrant(p[name])-1]};
+  if(step<3)quadrantTask(region,'באיזה רביע נמצאת הנקודה '+math(n)+'?');
+  else if(step<5){
+   const choices=step===3?[[-2,-7],[-2,7],[7,-2],[-7,-2]]:[[-7,-2],[2,-7],[2,7],[-7,2]];
+   let options=choices;
+   if(codes[offset+'ABC'.indexOf(n)]||code){
+    const a=2+Math.abs(p[n][0])%8,d=1+Math.abs(p[n][1])%6;
+    options=quadrants.map(([sx,sy])=>[a*sx,d*sy]);
+    const shift=(a+d)%4;options=options.slice(shift).concat(options.slice(0,shift));
+   }
+   q.prompt='בחרו שיעורים אפשריים לנקודה '+math(n)+'.';q.options=options.map(pair);
+   q.answer=pair(options.find(v=>inQuadrant(v,region)));q.quadrantHint=region;q.rule=quadRule;
+   q.clue='התאימו את סימני השיעורים לרביע של הנקודה.';q.solution='הזוג '+math(q.answer)+' מתאים ל'+quadrantNames[region-1]+'.';
+  }else{
+   q.prompt='כתבו שיעורים אפשריים לנקודה '+math('C')+'.';q.fields=[['','x','y']];q.answer=quadrants[region-1].slice();
+   q.accept=v=>inQuadrant(v,region);q.quadrantHint=region;q.rule=quadRule;q.clue='בחרו זוג ששני הסימנים שלו מתאימים לרביע.';
+   q.solution='למשל '+math(pair(q.answer))+'. כל זוג בסימנים המתאימים לרביע מתקבל.';
+  }
+  break;
+ }
+ case 23:q.given='כל משבצת מייצגת יחידה אחת.';lengthTask(p,step%2?'CD':'AB');break;
+ case 24:{
+  if(step<4){
+   const panel=b.panels[step];q.drawing={...panel,labels:'coords',ink:'#258357',lines:['A B']};
+   lengthTask(panel.points,'AB');if(solved)q.drawing.dimensions=['AB'];
+  }else{
+   const lengths=b.panels.map(panel=>segmentLength(panel.points,'AB'));
+   b.panels.forEach(panel=>{panel.dimensions=['AB'];});q.options=['1','2','3','4'];
+   q.answer=q.options.filter((n,i)=>lengths.indexOf(lengths[i])!==lengths.lastIndexOf(lengths[i]));
+   q.multi=true;q.prompt=bank[11].prompt;q.rule=lengthRule;q.clue='השוו את ארבעת האורכים שסימנתם.';
+   q.solution='בשרטוטים '+q.answer.join(' ו־')+' אורך הקטע הוא '+lengths[Number(q.answer[0])-1]+' יחידות.';
+  }
+  break;
+ }
+ case 25:lengthTask(p,segmentNames25[step]);break;
+ case 26:{
+  for(const n of 'ABCD'.slice(0,Math.min(revealed,4)))known(n);
+  if(revealed>=5)b.knownX=[p.A[0],p.B[0]];
+  if(revealed>=6)b.knownY=[p.A[1],p.C[1]];
+  b.dimensions=['AB','BC'].slice(0,Math.max(0,revealed-6));
+  if(step<4)pairTask('ABCD'[step]);
+  else if(step<6){
+   const axis=step===4?'x':'y',pairs=step===4?['AD','BC','AB','CD']:['AB','CD','AD','BC'];
+   const values=step===4?[p.A[0],p.B[0]]:[p.A[1],p.C[1]];
+   const statement=(n,v)=>n[0]+', '+n[1]+'   ('+axis+' = '+num(v)+')';
+   q.answer=[statement(pairs[0],values[0]),statement(pairs[1],values[1])];
+   q.options=[q.answer[0],statement(pairs[0],values[1]),statement(pairs[2],values[0]),q.answer[1],statement(pairs[3],values[1])];
+   q.multi=true;q.prompt='לאילו זוגות נקודות אותו שיעור '+math(axis)+' ומהו? סמנו את שתי הטענות הנכונות.';q.rule=parallel;
+   q.clue='בדקו אילו קודקודים נמצאים על אותו ישר '+(step===4?'אנכי.':'אופקי.');q.solution=q.answer.map(math).join(', ')+'.';
+  }else if(step<8)lengthTask(p,step===6?'AB':'BC');
+  else {
+   const w=segmentLength(p,'AB'),h=segmentLength(p,'BC'),area=step===8,value=area?w*h:2*(w+h);
+   const base=bank[area?15:16];numericTask(base.prompt,area?'יחידות שטח':'יחידות אורך',value,base.rule,
+    'היעזרו באורכי שתי הצלעות המסומנים בשרטוט.',math((area?w+' × '+h:'2 × ('+w+' + '+h+')')+' = '+value)+(area?' יחידות שטח.':' יחידות אורך.'));
+   q.measure=base.measure;
+  }break;
+ }
+ case 30:{
+  b.overrides={};q.given=bank[17].given;
+  if(step===2){if(!solved)b.overrides.A='A( __ , __ )';pairTask('A',parallel);q.clue=bank[17].clue;}
+  else {
+   const first=step<2,n=first?(step===0?'B':'C'):(step===3?'A':'C'),axis=n==='C'?1:0;
+   const leading=first?'B':'A',before=first?0:3;
+   if(revealed<=before)b.overrides[leading]=leading+'( __ , '+num(p[leading][1])+')';
+   if(revealed<=before+1)b.overrides.C='C('+num(p.C[0])+', __ )';
+   numericTask('השלימו את שיעור '+math(axis?'y':'x')+' של הנקודה '+math(n)+'.',axis?'y':'x',p[n][axis],parallel,
+    axis?'לנקודות A ו־C אותו גובה.':'לנקודות A ו־B אותו שיעור אופקי.',named(n)+'.');
+  }break;
+ }
+ case 34:{
+  b.overrides={B:'B'+pair(p.B)};if(revealed>0)known('A');
+  q.given='הקטע '+math('AB')+' מקביל לציר x. נתון '+named('B')+' ושיעור x של A הוא '+num(p.A[0])+'.';
+  if(step)q.given+=' הקטע '+math('AC')+' מקביל לציר y ואורכו '+segmentLength(p,'AC')+' יחידות.';
+  pairTask(step?'C':'A',parallel);q.clue=step?'התקדמו מ־A כלפי מטה לאורך AC.':'ל־A ול־B אותו שיעור y.';
+  q.solution=step?math(num(p.A[1])+' − '+segmentLength(p,'AC')+' = '+num(p.C[1]))+', ולכן '+named('C')+'.':named('A')+'.';break;
+ }
+ case 35:{
+  b.overrides={A:'A'+pair(p.A),B:'B'+pair(p.B)};if(revealed>0)b.dimensions=['AB'];
+  q.given='הקטעים AB ו־AC הם צלעות של מלבן. נתון '+named('A')+' ו־'+named('B')+'. ';
+  if(!step){q.given+='הצלע AB מקבילה לציר y.';lengthTask(p,'AB');}
+  else{q.given+='הצלע AC מקבילה לציר x ואורכה '+segmentLength(p,'AC')+' יחידות.';
+   pairTask('C',parallel);q.clue=bank[19].clue;q.solution=math(num(p.A[0])+' − '+segmentLength(p,'AC')+' = '+num(p.C[0]))+', ולכן '+named('C')+'.';}
+  break;
+ }
+ }
+ return q;
+}
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const math=s=>'<bdi dir="ltr">'+s+'</bdi>';
+const num=n=>String(n).replace(/^-/,'−');
+const pair=([x,y])=>'('+num(x)+', '+num(y)+')';
+const quadrant=([x,y])=>x>0?(y>0?1:4):(y>0?2:3);
+const quadrantNames=['הרביע הראשון','הרביע השני','הרביע השלישי','הרביע הרביעי'];
+const quadrants=[[1,1],[-1,1],[-1,-1],[1,-1]];
+const bank=originalExercises();
+const series=coordinateSeries(),partCount=series.reduce((sum,g)=>sum+g.parts.length,0);
+function newSession(){
+ return {codes:Array(partCount).fill(0),index:0,substep:0,stage:0,firstTry:0,hadError:false,lastWrong:null,mode:'answer'};
+}
+let session,review=null;
+function incrementPosition(s){
+ if(++s.substep===series[s.index].parts.length){s.index++;s.substep=0;}
+}
+const canAnswer=s=>s.mode==='answer'||(s.mode==='help'&&s.lastWrong===null);
+const optionLabel=s=>/[א-ת]/.test(s)?s:math(s);
+const button=(id,text,css='btn')=>'<button type="button" id="'+id+'" class="'+css+'">'+text+'</button>';
+function on(id,fn){const n=el(id);if(n)n.onclick=fn;}
+function inputField(q) {
+ if(q.options)return '<fieldset class="options'+(q.board==='2'?' wide':'')+'" aria-label="בחירת תשובה">'+q.options.map((s,i)=>
+  '<label class="option"><input name="option" type="'+(q.multi?'checkbox':'radio')+'" value="'+i+'">'+optionLabel(s)+'</label>').join('')+'</fieldset>';
+ return '<div class="answer-blocks">'+q.fields.map(([name,...fields])=>'<div class="answer-row">'+(name?'<strong>'+name+'</strong>':'')+fields.map(f=>
+  '<label>'+f+'<input type="text" inputmode="text" dir="ltr" maxlength="18" autocomplete="off" aria-label="'+[name,f].filter(Boolean).join(' ')+'" aria-describedby="validation"></label>').join('')+'</div>').join('')+'</div>';
+}
+function numeric(raw) {
+ const value=raw.trim().replace(/^−/,'-').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٫,]/g,'.');
+ return /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)?Number(value):null;
+}
+function read(q){
+ if(q.options){
+  const checked=[...el('entry').querySelectorAll(':checked')].map(n=>q.options[Number(n.value)]);
+  return checked.length?(q.multi?checked:checked[0]):null;
+ }
+ const values=[...el('entry').querySelectorAll('input')].map(n=>numeric(n.value));
+ return values.includes(null)?null:values;
+}
+function right(q,v){
+ if(q.accept)return q.accept(v);
+ if(q.multi)return v.length===q.answer.length&&q.answer.every(s=>v.includes(s));
+ if(q.fields)return q.answer.every((n,i)=>n===v[i]);
+ return v===q.answer;
+}
+function showGeneralHint(q,open){
+ const hint=el('hint'),fb=el('feedback');
+ hint.setAttribute('aria-controls','feedback');hint.setAttribute('aria-expanded',String(open));
+ hint.textContent=open?'סגירת הרמז':'רמז';fb.hidden=!open;fb.className='feedback general';
+ fb.innerHTML=open?'<h3>רמז כללי</h3><p>'+q.rule+'</p>'+(q.quadrantHint?quadrantGuide(0):''):'';
+}
+function quadrantGuide(highlight) {
+ const colors=['#f5edce','#deedf8','#efe5f3','#deefe7'];
+ const regions=quadrants.map(([dx,dy],i)=>{
+  const x=dx<0?13:151,y=dy>0?17:90,cx=x+69,cy=y+35;
+  const active=highlight===i+1, signs='('+(dx<0?'−':'+')+', '+(dy<0?'−':'+')+')';
+  return '<g data-quadrant="'+(i+1)+'"><rect x="'+x+'" y="'+y+'" width="136" height="71" fill="'+colors[i]+'"/>'+
+   (active?'<rect class="highlight" x="'+(x+3)+'" y="'+(y+3)+'" width="130" height="65" rx="4" fill="none" stroke="#854412" stroke-width="2.8"/>':'')+
+   '<text x="'+cx+'" y="'+(cy-4)+'" direction="rtl" font-size="15" font-weight="700">'+quadrantNames[i]+'</text>'+
+   '<text x="'+cx+'" y="'+(cy+17)+'" direction="ltr" font-size="16">'+signs+'</text></g>';
+ }).join('');
+ const description='ברביע הראשון מימין למעלה שני השיעורים חיוביים. בשני משמאל למעלה רק איקס שלילי. בשלישי משמאל למטה שני השיעורים שליליים. ברביעי מימין למטה רק וואי שלילי.'+
+  (highlight?' מודגש '+quadrantNames[highlight-1]+'.':'');
+ return '<figure class="quadrant-guide"><svg role="img" aria-labelledby="guide-title guide-desc" viewBox="0 0 309 176" text-anchor="middle" fill="#25483e"><title id="guide-title">ארבעת הרביעים וסימני השיעורים</title><desc id="guide-desc">'+description+'</desc>'+regions+
+  '<path d="M7 89h289m-5-4 5 4-5 4M150 168V9m-4 6 4-6 4 6" stroke="#2e5147" stroke-width="1.8" fill="none" stroke-linejoin="round"/>'+
+  '<g font-size="14" font-style="italic" font-weight="700"><text x="303" y="94">x</text><text x="163" y="13">y</text></g></svg>'+
+  '<figcaption>סימני השיעורים לפי הסדר '+math('(x, y)')+'</figcaption></figure>';
+}
+function next(){
+ if(session.mode!=='correct'||review!==null)return;
+ incrementPosition(session);
+ session.mode='answer';session.hadError=false;session.lastWrong=null;session.stage=0;render(true);
+}
+function retry(){
+ const s=session;
+ if(review!==null||s.mode!=='help'||s.lastWrong===null)return;
+ const slot=series[s.index].offset+s.substep,current=coordinatePart(s.index,s.substep,s.codes);
+ const answer=JSON.stringify(current.answer),drawing=JSON.stringify(current.drawing||sourceBoards[current.board]);
+ const start=Math.floor(Math.random()*coordinateVariantCount);
+ for(let offset=0;offset<coordinateVariantCount;offset++){
+  const code=firstCoordinateVariant+(start+offset)%coordinateVariantCount;
+  const codes=s.codes.slice();codes[slot]=code;
+  const candidate=coordinatePart(s.index,s.substep,codes);
+  if(JSON.stringify(candidate.answer)===answer||JSON.stringify(candidate.drawing||sourceBoards[candidate.board])===drawing)continue;
+  s.codes[slot]=code;break;
+ }
+ s.mode='answer';s.stage=0;s.lastWrong=null;render(true);
+}
+function render(focus=false){
+ const s=session,total=series.length;
+ const finished=review===null&&s.index===total;
+ el('result').hidden=!finished;el('exercise').hidden=finished;el('progress').hidden=finished;
+ if(finished){
+  el('result').innerHTML='<div class="result-mark" aria-hidden="true">✓</div><h2 id="done-title" tabindex="-1">התרגול הושלם</h2><p>השלמתם את כל '+total+' התרגילים. בסבב הזה פתרתם '+s.firstTry+' מתוך '+partCount+' סעיפים בניסיון הראשון וללא רמז.</p><div class="actions">'+button('review','שאלות ופתרונות')+button('restart','סבב נוסף','btn secondary')+'</div>';
+  on('review',()=>{review=0;render(true);});
+  on('restart',()=>{session=newSession();render(true);});
+  if(focus)el('done-title').focus();return;
+ }
+ const i=review===null?s.index:series.findIndex(g=>review<g.offset+g.parts.length),g=series[i];
+ const step=review===null?s.substep:review-g.offset,part=g.parts[step];
+ const q=coordinatePart(i,step,s.codes,review!==null||s.mode==='correct'),answering=review===null&&canAnswer(s),helping=review===null&&!answering&&s.mode==='help';
+ el('counter').textContent=(review!==null?'פתרונות · ':'')+'תרגיל '+(i+1)+' מתוך '+total+(g.parts.length>1?' · סעיף '+(step+1)+' מתוך '+g.parts.length:'');
+ el('track').innerHTML=series.map((_,j)=>'<i class="'+(j<i?'done':j===i?'active':'')+'"></i>').join('');
+ el('section').textContent=[q.variant?'ניסיון נוסף':'',part.label?'סעיף '+part.label:''].filter(Boolean).join(' · ');
+ el('title').textContent=g.title;el('given').innerHTML=q.given||'';el('question').innerHTML=q.prompt;diagram(q);
+ el('form').hidden=!answering;
+ if(answering){
+  el('entry').innerHTML=inputField(q);el('validation').textContent='';showGeneralHint(q,s.mode==='help');
+ }else{
+  const fb=el('feedback');fb.hidden=false;fb.className='feedback'+(helping?' help':'');
+  let body,actions;
+  if(helping){
+   const headings=['מה הכלל?',q.board==='18'?'מה רואים ברשימה?':'מה רואים בשרטוט?','הפתרון'];
+   const diagnosis=s.lastWrong===3&&q.measure?q.measure+' אינו יכול להיות שלילי. ':s.lastWrong===1?'בדקו את סדר השיעורים. ':'';
+   body='<p class="overline">משוב לתשובה · שלב '+(s.stage+1)+' מתוך 3</p><h3 id="feedback-title" tabindex="-1">'+headings[s.stage]+'</h3><p>'+(s.stage===0?diagnosis:'')+[q.rule,q.clue,q.solution][s.stage]+'</p>';
+   if(q.quadrantHint)body+=quadrantGuide(s.stage?q.quadrantHint:0);
+   actions=button('retry',g.parts.length>1?'ניסיון נוסף באותו סעיף':'ניסיון נוסף באותו תרגיל');
+   if(s.stage<2)actions+=button('advance',s.stage?'לפתרון המלא':'להסבר נוסף','btn secondary');
+   if(s.stage>0)actions+=button('back','לשלב הקודם','link');
+  }else{
+   body='<h3 id="feedback-title" tabindex="-1">'+(review!==null?'פתרון':'נכון!')+'</h3><p>'+q.solution+'</p>';
+   const upcoming={index:i,substep:step};incrementPosition(upcoming);
+   actions=review===null?button('next',upcoming.index===total?'לסיכום התרגול':upcoming.index===i?'לסעיף הבא':'לתרגיל הבא'):
+    (review?button('prev','הקודם','btn secondary'):'')+(review<partCount-1?button('forward','הבא','btn secondary'):'')+button('summary','חזרה לסיכום','link');
+  }
+  fb.innerHTML=body+'<div class="actions">'+actions+'</div>';
+  on('next',next);on('retry',retry);on('advance',()=>{s.stage++;render(true);});on('back',()=>{s.stage--;render(true);});
+  on('prev',()=>{review--;render(true);});on('forward',()=>{review++;render(true);});on('summary',()=>{review=null;render(true);});
+ }
+ if(focus)el(answering||review!==null?'title':'feedback-title').focus();
+}
+el('hint').onclick=()=>{
+ const s=session;if(review!==null||!canAnswer(s))return;
+ const open=s.mode==='answer';s.mode=open?'help':'answer';s.hadError=true;s.stage=0;s.lastWrong=null;
+ showGeneralHint(coordinatePart(s.index,s.substep,s.codes),open);
+};
+el('form').addEventListener('input',()=>{el('validation').textContent='';});
+el('form').addEventListener('submit',event=>{
+ event.preventDefault();const s=session;if(review!==null||!canAnswer(s))return;
+ const q=coordinatePart(s.index,s.substep,s.codes),v=read(q);
+ if(v===null){
+  el('validation').textContent=q.options?'בחרו תשובה כדי לבדוק.':'הזינו מספר בכל שדה.';
+  const inputs=[...el('entry').querySelectorAll('input')];(inputs.find(n=>q.fields&&numeric(n.value)===null)||inputs[0]).focus();return;
+ }
+ if(right(q,v)){if(!s.hadError)s.firstTry++;s.mode='correct';s.lastWrong=null;}
+ else{s.hadError=true;s.mode='help';s.stage=0;s.lastWrong=q.measure&&v.some(n=>n<0)?3:
+  q.fields&&!q.accept&&v.length===2&&v[0]===q.answer[1]&&v[1]===q.answer[0]?1:0;}
+ render(true);
+});
+session=newSession();render();
+</script>
+</body></html>
